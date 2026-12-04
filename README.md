@@ -1,0 +1,32 @@
+# webDeza
+
+English | [日本語](README_ja.md)
+
+This repository holds the user guide and the contact point for webDeza, a Windows app for editing images for the web.
+The source code of the app is not in this repository.
+
+## Features
+
+- Open images with "Open" or by drag and drop (files and folders): JPEG, PNG, BMP, TIFF, GIF, JPEG XR, ICO, WebP, HEIF, and AVIF (WebP, HEIF, and AVIF need Windows extensions)
+- Show several images side by side, each in its own window (up to 50 at a time)
+- Apply filters such as blur, mosaic, and brightness and contrast to the whole image or to a rectangular selection
+- Crop, rotate, flip, and resize images, with undo and redo
+- Save as JPEG, PNG, BMP, or TIFF while checking the saved file size and how the compressed image looks. For JPEG, you can set a maximum file size
+- Save all open images at once with the same settings
+
+webDeza only reads the original image files and never changes or overwrites them. It doesn't communicate over the network.
+
+The app's screens are in Japanese only.
+
+## Requirements
+
+- Windows 10 / 11 (64-bit)
+- .NET 10 Desktop Runtime
+
+## User Guide
+
+For details on each screen and troubleshooting, see the [User Guide](docs/UserGuide.md).
+
+## Contact
+
+To report a bug or make a request, please use [Issues](https://github.com/SystemAzmax/webDeza/issues).
