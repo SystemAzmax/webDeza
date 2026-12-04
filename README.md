@@ -2,6 +2,8 @@
 
 English | [日本語](README_ja.md)
 
+<img src="docs/images/AppIcon.png" alt="webDeza icon" width="128">
+
 This repository holds the user guide and the contact point for webDeza, a Windows app for editing images for the web.
 The source code of the app is not in this repository.
 

@@ -2,6 +2,8 @@
 
 [English](README.md) | 日本語
 
+<img src="docs/images/AppIcon.png" alt="webDeza のアイコン" width="128">
+
 Web に載せる画像を編集する Windows 用のアプリ、webDeza の使い方ガイドとお問い合わせの窓口です。
 アプリのソースコードは、このリポジトリにはありません。
 
