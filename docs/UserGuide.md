@@ -53,11 +53,11 @@ webDeza never changes or overwrites the original image files. Exporting creates 
 | Area | Description |
 | --- | --- |
 | Menu bar | **File**, **Edit**, **Selection**, **Image**, **Filter**, **Batch**, **View**, **Window**, **Help**. Gray items are features that are not available yet |
-| Toolbar (top) | Open / Export / Undo / Redo / Fit to Window / 100% / Zoom Out / Zoom In. Point to a button to see its name and shortcut key |
+| Toolbar (top) | Open / Export / Undo / Redo. Point to a button to see its name and shortcut key |
 | Tools (left) | **Select** (`M`) and **Hand** (`H`) |
 | Workspace (middle) | Shows each open image in its own window |
 | Edit panel (right) | **Selection** and **Filter**. Click a heading to expand or collapse it |
-| Status bar (bottom) | Image size, selection, zoom level, and messages |
+| Status bar (bottom) | On the left, the image size, selection, and messages. On the right, the zoom controls (Fit to Window / 100% / Zoom Out / slider / Zoom In / zoom box) |
 
 ### Opening Images
 
@@ -74,8 +74,9 @@ webDeza never changes or overwrites the original image files. Exporting creates 
 
 | Action | Description |
 | --- | --- |
-| Zoom in and out | Mouse wheel (centered on the pointer), `Ctrl++` / `Ctrl+-`, or Zoom In / Zoom Out on the toolbar |
-| Fit and 100% | `Ctrl+0` / `Ctrl+1`, or Fit to Window / 100% on the toolbar (**View** > **Fit to Window** / **Actual Size (100%)**). At 100%, one pixel of the image is shown as one pixel on the screen |
+| Zoom in and out | Mouse wheel (centered on the pointer), `Ctrl++` / `Ctrl+-`, Zoom In / Zoom Out on the status bar, or the slider on the status bar (move it right to zoom in) |
+| Fit and 100% | `Ctrl+0` / `Ctrl+1`, or Fit to Window / 100% on the status bar (**View** > **Fit to Window** / **Actual Size (100%)**). At 100%, one pixel of the image is shown as one pixel on the screen |
+| Set the zoom level | Type a zoom level in the box at the right end of the status bar and press `Enter` (for example, `150` or `150%`). **View** > **Zoom Level…** moves you to the box. The maximum is 3200%, and values out of range are brought into range. If the value is not a number, or if you press `Esc`, the zoom level goes back to what it was |
 | Move the view | Drag with the **Hand** tool, drag with the middle mouse button, or drag while holding `Space` |
 
 ### Selection
