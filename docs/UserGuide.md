@@ -99,6 +99,7 @@ The selection is the area that filters apply to and that cropping keeps. It is a
 | Image size | **Image** > **Image Size…**. Enter **Width** and **Height** in pixels. When **Keep aspect ratio** is on, entering one sets the other. **New size** shows the result |
 | Filters with values | **Blur**, **Mosaic**, **Brightness/Contrast**, **Gamma/Levels**, **Hue/Saturation**, **Sharpen**, **Reduce Noise**, **Color Blend**, **Raster Effect**, **Bricks**. Choose one in the **Filter** menu or in **Filter** in the edit panel, change the values, and click **Apply**. **Reset** returns the values to their defaults. Double-click a slider to return just that value to its default |
 | Filters applied at once | **Sepia**, **Grayscale**, **Invert Colors** (`Ctrl+I`), **Emboss**, **Find Edges**, **Line Art**. Choosing one in the **Filter** menu applies it at once |
+| Filter presets | Under **Preset** in **Filter** in the edit panel, save values you use often with a name, and recall them by choosing the name (see [Presets](#presets)) |
 | Filter target | The selection if there is one, otherwise the whole image. The edit panel shows "Target: Selection" or "Target: Entire image" |
 | Undo / Redo | `Ctrl+Z` / `Ctrl+Y`, **Edit** > **Undo** / **Redo** (the menu shows the name of the edit, such as "Undo: Crop"), or Undo / Redo on the toolbar. You can undo up to 50 steps for each image |
 
@@ -108,6 +109,7 @@ Open it with Export on the toolbar or **File** > **Export…** (`Ctrl+E`). It ex
 
 | Item | Description |
 | --- | --- |
+| **Preset** | Choose settings you saved with a name (format, options, quality or size limit, and background). See [Presets](#presets) |
 | **Side by Side** / **Result Only** | Shows **Before** on the left and **After** (how the exported file looks) on the right, or only the result. Zooming and moving the view are linked on both sides. Above **After**, the format, the quality used, and the size are shown |
 | **Format** | JPEG, PNG, BMP, or TIFF. The default is JPEG. The options of the format (such as **Quality** for JPEG) appear below it |
 | **Set quality** / **Set size limit** | For JPEG, choose whether to set the quality or a maximum file size in KB. With a size limit, webDeza finds and uses the highest quality that fits |
@@ -124,6 +126,33 @@ Open it with Export on the toolbar or **File** > **Export…** (`Ctrl+E`). It ex
 
 **File** > **Export All…** (`Ctrl+Shift+E`) exports all open images one by one with the same settings.
 Click **Export {n} Images** in the export dialog to start, and click **Stop** or press `Esc` to stop.
+
+### Presets
+
+Save settings you use often with a name, and recall them by choosing the name. There are two kinds: export settings and filter values.
+
+| Item | Description |
+| --- | --- |
+| Export presets | **Preset** at the top right of the export dialog. Saves the format, options, quality or size limit, and background (not the output folder or the file name) |
+| Filter presets | **Preset** in **Filter** in the edit panel. Saves the values of the current filter. The list shows only the presets of the filter that is selected now. Choosing one changes the values and shows the result on the image. Click **Apply** to apply it |
+| Save | Click **Save…**, enter a name (1 to 50 characters), and click **OK**. If the name already exists, webDeza asks whether to overwrite it (uppercase and lowercase letters are treated as the same) |
+| Recall | Choose a name in the **Preset** list. When you change a value, the list becomes empty |
+| Delete | Choose a preset in the list, and click **Delete** |
+| Number | Up to 100 export presets and up to 100 filter presets |
+
+Presets are written to the settings file as soon as you save or delete them (even if you close the export dialog with **Cancel**).
+
+### Managing Settings
+
+With **File** > **Settings**, you can reset settings to their defaults, or export them to a file and import it on another PC.
+
+| Item | Description |
+| --- | --- |
+| **Reset to Defaults…** | Select the settings to reset (**Window position and size**, **Output folder and Open folder**, **Export settings**, **Selection aspect ratio**, **Export presets**, **Filter presets**) and click **Reset**. Only the selected settings return to the state of the first start. Resetting presets deletes all of them |
+| **Export Settings…** | Writes the output folder and the Open folder, the export settings, the selection aspect ratio, and both kinds of presets to a file (.json). The window position and size and the display language are not written |
+| **Import Settings…** | Choose an exported file, select the settings to import, and click **Import**. Settings you do not select stay as they are. Presets are added to the current ones, and presets with the same name are overwritten |
+
+The display language does not change when you reset or import settings.
 
 ### Display Language
 
@@ -188,6 +217,15 @@ Make the image smaller (**Image** > **Image Size…**) or crop it before exporti
 
 The settings file was damaged. Set the output folder, the display language, and other settings again.
 
+### "Could not import the settings." Appears
+
+The file you chose with **File** > **Settings** > **Import Settings…** was not written by **Export Settings…** in webDeza, or it is damaged. Your settings have not changed.
+Choose an exported file again. The settings file `settings.json` itself can't be imported.
+
+### I Want to Return the Settings to Their Defaults
+
+Choose **File** > **Settings** > **Reset to Defaults…**, and select the settings to reset (see [Managing Settings](#managing-settings)).
+
 ### The Screens Are in a Language I Can't Read
 
 Choose **View** > **Language** (in Japanese, **表示** > **言語 (Language)**) > **English** or **日本語**, and start webDeza again.
@@ -205,7 +243,7 @@ webDeza is not installed, so delete the following.
 - The folder that contains `webDeza.exe`
 - The settings and log folder `%APPDATA%\webDeza` (type it in the address bar of File Explorer to open it)
 
-Images you exported stay in the output folder. webDeza doesn't save information anywhere else.
+Images you exported stay in the output folder. Files you exported settings to stay where you saved them. webDeza doesn't save information anywhere else.
 
 ## Contact
 
