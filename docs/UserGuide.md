@@ -150,10 +150,19 @@ With **File** > **Settings**, you can reset settings to their defaults, or expor
 | Item | Description |
 | --- | --- |
 | **Reset to Defaults…** | Select the settings to reset (**Window position and size**, **Output folder and Open folder**, **Export settings**, **Selection aspect ratio**, **Export presets**, **Filter presets**) and click **Reset**. Only the selected settings return to the state of the first start. Resetting presets deletes all of them |
-| **Export Settings…** | Writes the output folder and the Open folder, the export settings, the selection aspect ratio, and both kinds of presets to a file (.json). The window position and size and the display language are not written |
+| **Export Settings…** | Writes the output folder and the Open folder, the export settings, the selection aspect ratio, and both kinds of presets to a file (.json). The window position and size, the display language, and the theme are not written |
 | **Import Settings…** | Choose an exported file, select the settings to import, and click **Import**. Settings you do not select stay as they are. Presets are added to the current ones, and presets with the same name are overwritten |
 
-The display language does not change when you reset or import settings.
+The display language and the theme do not change when you reset or import settings.
+
+### Theme
+
+webDeza first shows its screens in dark colors (**Dark**), so that the colors of your images are easy to see.
+
+- To change the theme, choose **View** > **Theme** > **Dark**, **Light**, or **Use Windows Setting**. The theme changes right away.
+- **Use Windows Setting** follows the Windows setting (**Personalization** > **Colors** > **Choose your app mode**).
+- The gray area where images are placed (the workspace) stays the same gray in any theme. Message boxes are always shown in light colors.
+- In the Japanese screens, the menu is shown as **表示** > **テーマ**.
 
 ### Display Language
 
