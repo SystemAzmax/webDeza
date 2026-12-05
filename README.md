@@ -18,7 +18,7 @@ The source code of the app is not in this repository.
 
 webDeza only reads the original image files and never changes or overwrites them. It doesn't communicate over the network.
 
-The app's screens are in Japanese only.
+The app's screens are in English and Japanese. The first time, webDeza uses Japanese if the Windows display language is Japanese, and English otherwise. You can change it with **View** > **Language**.
 
 ## Requirements
 
