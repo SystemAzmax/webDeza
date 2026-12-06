@@ -15,6 +15,7 @@ The source code of the app is not in this repository.
 - Crop, rotate, flip, and resize images, with undo and redo
 - Save as JPEG, PNG, BMP, or TIFF while checking the saved file size and how the compressed image looks. For JPEG, you can set a maximum file size
 - Save all open images at once with the same settings
+- Resize (by long edge, percentage, and more), rotate, flip, and convert the images in folders and files in one go, without opening them (batch processing)
 - Save export settings and filter values with a name (presets), and recall them by choosing the name
 - Reset selected settings to their defaults. Export settings to a file, and import them on another PC
 

@@ -128,6 +128,30 @@ Open it with Export on the toolbar or **File** > **Export…** (`Ctrl+E`). It ex
 **File** > **Export All…** (`Ctrl+Shift+E`) exports all open images one by one with the same settings.
 Click **Export {n} Images** in the export dialog to start, and click **Stop** or press `Esc` to stop.
 
+### Batch Processing
+
+Resize, rotate, flip, or convert the images in the files and folders you choose, all at once, without opening them on the screen.
+Choose **Batch** > **Batch Convert Format…**, **Batch Resize…**, or **Batch Rotate…** to open the **Batch Processing** dialog. All three open the same dialog. **Batch Resize…** turns on **Resize**, and **Batch Rotate…** turns on **Rotate and flip**.
+
+| Item | Description |
+| --- | --- |
+| **Files** | The list of files to process. Add files with **Add Files…** or **Add Folder…**, or drop files and folders from File Explorer. The same file is listed only once, and unsupported files are skipped. **Remove** removes the selected files from the list, and **Remove All** clears the list (the files are not deleted) |
+| **Include subfolders** | When this is on, adding a folder also adds the images in its subfolders. Images in subfolders are saved in folders with the same structure in the output folder |
+| **Resize** | Choose a method and enter a value. Every method keeps the aspect ratio |
+| **Method** | **Fit within width × height** / **Long edge** (the length of the longer side) / **Percentage** / **Width** / **Height**. Values are 1 to 30000 px, and percentages are 1 to 1000% |
+| **Do not enlarge** | When this is on, images that would become larger keep their original size (on at first) |
+| **Rotate and flip** | One of **No rotation** / **90° right** / **90° left** / **180°**, plus **Flip horizontal** / **Flip vertical**. Images are rotated first, then flipped |
+| **Export settings** | Preset, format, options, background, and output folder. These are the same settings as in the export dialog, and changes here are also used in the export dialog |
+
+- When both **Resize** and **Rotate and flip** are off, only the format is changed.
+- Click **Process {n} files** to process the files one by one. The progress is shown while processing, and you can click **Stop** or press `Esc` to stop (the file being processed is finished first).
+- When processing ends, the dialog closes and shows the number of files that succeeded and failed, and the total size of the saved files. If some files failed, their names and the reasons are also shown.
+- The file names are the same as in the export dialog: "original file name_date_time.extension". The original image files are not changed.
+- Files inside the output folder are not processed (so that earlier results are not processed again).
+- Even if a file is open in webDeza, it is read again from the file, so edits on the screen are not included.
+- The method, values, and other choices are used again the next time you open the dialog.
+- In the Japanese screens, the menu is shown as **一括処理** > **一括フォーマット変換…**, **一括拡大縮小…**, and **一括回転…**.
+
 ### Presets
 
 Save settings you use often with a name, and recall them by choosing the name. There are two kinds: export settings and filter values.
@@ -149,8 +173,8 @@ With **File** > **Settings**, you can reset settings to their defaults, or expor
 
 | Item | Description |
 | --- | --- |
-| **Reset to Defaults…** | Select the settings to reset (**Window position and size**, **Output folder and Open folder**, **Export settings**, **Selection aspect ratio**, **Export presets**, **Filter presets**) and click **Reset**. Only the selected settings return to the state of the first start. Resetting presets deletes all of them |
-| **Export Settings…** | Writes the output folder and the Open folder, the export settings, the selection aspect ratio, and both kinds of presets to a file (.json). The window position and size, the display language, and the theme are not written |
+| **Reset to Defaults…** | Select the settings to reset (**Window position and size**, **Output folder and Open folder**, **Export settings**, **Selection aspect ratio**, **Export presets**, **Filter presets**, **Batch processing settings**) and click **Reset**. Only the selected settings return to the state of the first start. Resetting presets deletes all of them. Resetting the batch processing settings turns off resizing and rotating |
+| **Export Settings…** | Writes the output folder and the Open folder, the export settings, the selection aspect ratio, both kinds of presets, and the batch processing settings to a file (.json). The window position and size, the display language, and the theme are not written |
 | **Import Settings…** | Choose an exported file, select the settings to import, and click **Import**. Settings you do not select stay as they are. Presets are added to the current ones, and presets with the same name are overwritten |
 
 The display language and the theme do not change when you reset or import settings.
@@ -206,7 +230,12 @@ After installing the extension, restart webDeza.
 
 The output folder has not been chosen yet.
 Click **OK** to open a window for choosing a folder, and choose the folder to export to.
-To change it later, click **Change…** under **Output folder** in the export dialog.
+To change it later, click **Change…** under **Output folder** in the export dialog. The same applies to the **Batch Processing** dialog.
+
+### Batch Processing Shows "There are no files to process."
+
+All the files to process are inside the output folder. Batch processing does not process files in the output folder, so that earlier results are not processed again.
+Click **Change…** under **Output folder** in the **Batch Processing** dialog, and choose a folder that does not contain the files to process.
 
 ### I Can't Find the Exported File
 
