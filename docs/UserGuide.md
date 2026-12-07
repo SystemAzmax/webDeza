@@ -104,6 +104,7 @@ The selection is the area that filters apply to and that cropping keeps. It is a
 | Filters applied at once | **Sepia**, **Grayscale**, **Invert Colors** (`Ctrl+I`), **Emboss**, **Find Edges**, **Line Art**. Choosing one in the **Filter** menu applies it at once |
 | Filter presets | Under **Preset** in **Filter** in the edit panel, save values you use often with a name, and recall them by choosing the name (see [Presets](#presets)) |
 | Filter target | The selection if there is one, otherwise the whole image. The edit panel shows "Target: Selection" or "Target: Entire image" |
+| Duplicate image | **Edit** > **Duplicate Image** copies the current image into a new window named "original name - Copy". If an image with that name is already open, " (2)", " (3)", and so on are added. You can edit and save the copy separately from the original. The undo history and the selection are not copied. While a filter preview is shown, the image without the preview is copied. Until you save the copy, its title shows "*", and webDeza asks before closing it |
 | Undo / Redo | `Ctrl+Z` / `Ctrl+Y`, **Edit** > **Undo** / **Redo** (the menu shows the name of the edit, such as "Undo: Crop"), or Undo / Redo on the toolbar. You can undo up to 50 steps for each image |
 
 ### Export Dialog
@@ -120,7 +121,7 @@ Open it with Export on the toolbar or **File** > **Export…** (`Ctrl+E`). It ex
 | **Background** | The color used to fill transparent areas in formats that can't keep transparency (JPEG and BMP). The default is white |
 | **File size** | The size of the file when it is exported, and its ratio to the original file. It matches the size of the exported file exactly |
 | **Output folder** | The folder to export to. Choose it with **Change…**, and open it in File Explorer with **Open** |
-| **File name** | "original file name_date_time.extension". If a file with the same name exists, `_2`, `_3`, and so on are added |
+| **File name** | "original file name_date_time.extension". For an image made with **Duplicate Image**, the name in its window title (such as "photo - Copy") is used instead of the original file name. If a file with the same name exists, `_2`, `_3`, and so on are added |
 
 - Information such as the date taken and location (metadata) is not written to exported files.
 - With **Lossless** on, WebP keeps the image quality exactly (the file gets larger). The quality is not used then, and a size limit doesn't change the file size.
@@ -238,7 +239,7 @@ Click **Change…** under **Output folder** in the **Batch Processing** dialog, 
 ### I Can't Find the Exported File
 
 It is in the **Output folder** of the export dialog. Click **Open** to open the folder in File Explorer.
-The file name is "original file name_date_time.extension".
+The file name is "original file name_date_time.extension" (for an image made with **Duplicate Image**, "name in the window title_date_time.extension").
 
 ### `Ctrl+Z` Doesn't Undo My Edit
 
