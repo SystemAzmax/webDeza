@@ -64,7 +64,7 @@ webDeza never changes or overwrites the original image files. Exporting creates 
 | Item | Description |
 | --- | --- |
 | How to open | **File** > **Open…** (`Ctrl+O`), **Open** on the toolbar, or drag and drop. Opening a folder opens the images directly in it (not in its subfolders) |
-| Formats | JPEG, PNG, BMP, TIFF, GIF, JPEG XR, and ICO. WebP, HEIF (.heic), and AVIF open only if the Windows extensions are installed (see [Troubleshooting](#some-images-dont-open-this-file-format-is-not-supported-appears)) |
+| Formats | JPEG, PNG, BMP, TIFF, GIF, JPEG XR, ICO, WebP, and AVIF. HEIF (.heic) opens only if the Windows extensions are installed (see [Troubleshooting](#some-images-dont-open-this-file-format-is-not-supported-appears)) |
 | Number of images | Up to 50 at a time |
 | Switching images | Click an image window, press `Ctrl+Tab` / `Ctrl+Shift+Tab`, or use the list in the **Window** menu |
 | Arranging | **Window** > **Cascade** or **Tile**. Double-click the title of an image window to maximize or restore it |
@@ -112,8 +112,8 @@ Open it with Export on the toolbar or **File** > **Export…** (`Ctrl+E`). It ex
 | --- | --- |
 | **Preset** | Choose settings you saved with a name (format, options, quality or size limit, and background). See [Presets](#presets) |
 | **Side by Side** / **Result Only** | Shows **Before** on the left and **After** (how the exported file looks) on the right, or only the result. Zooming and moving the view are linked on both sides. Above **After**, the format, the quality used, and the size are shown |
-| **Format** | JPEG, PNG, BMP, or TIFF. The default is JPEG. The options of the format (such as **Quality** for JPEG) appear below it |
-| **Set quality** / **Set size limit** | For JPEG, choose whether to set the quality or a maximum file size in KB. With a size limit, webDeza finds and uses the highest quality that fits |
+| **Format** | JPEG, PNG, BMP, TIFF, WebP, or AVIF. The default is JPEG. The options of the format appear below it: **Quality** for JPEG, **Interlace** for PNG, **Compression** (None / LZW / ZIP) for TIFF, **Quality** and **Lossless** for WebP, and **Quality** and **Speed** (Fast / Standard / High compression) for AVIF. BMP has no options |
+| **Set quality** / **Set size limit** | For JPEG, WebP, and AVIF, choose whether to set the quality or a maximum file size in KB. With a size limit, webDeza finds and uses the highest quality that fits |
 | **Size** | The image is exported at its current size. To change it, use **Image** > **Image Size…** |
 | **Background** | The color used to fill transparent areas in formats that can't keep transparency (JPEG and BMP). The default is white |
 | **File size** | The size of the file when it is exported, and its ratio to the original file. It matches the size of the exported file exactly |
@@ -121,6 +121,8 @@ Open it with Export on the toolbar or **File** > **Export…** (`Ctrl+E`). It ex
 | **File name** | "original file name_date_time.extension". If a file with the same name exists, `_2`, `_3`, and so on are added |
 
 - Information such as the date taken and location (metadata) is not written to exported files.
+- With **Lossless** on, WebP keeps the image quality exactly (the file gets larger). The quality is not used then, and a size limit doesn't change the file size.
+- AVIF takes longer than other formats to calculate the file size and to export. With **Speed** set to **High compression**, the file gets even smaller, but a 12-megapixel photo takes about 30 seconds (a few minutes with a size limit).
 - The export settings are used again the next time you open the export dialog.
 
 ### Export All
@@ -215,14 +217,8 @@ Install the Windows x64 version of ".NET Desktop Runtime" from the [.NET downloa
 
 ### Some Images Don't Open ("This file format is not supported." Appears)
 
-To open WebP, HEIF (such as .heic photos from an iPhone), and AVIF, you need extensions from the Microsoft Store.
-The message is followed by the name of the extension you need (for example, "\"WebP Image Extensions\" from the Microsoft Store is required to open this format.").
-
-| Format | Extension you need (Microsoft Store) |
-| --- | --- |
-| WebP | WebP Image Extensions |
-| HEIF (.heic, .heif) | HEIF Image Extensions (and HEVC Video Extensions for photos compressed with HEVC) |
-| AVIF | AV1 Video Extension |
+To open HEIF (such as .heic and .heif photos from an iPhone), you need "HEIF Image Extensions" from the Microsoft Store (and "HEVC Video Extensions" for photos compressed with HEVC).
+The message is followed by the name of the extension you need. WebP and AVIF open without any extensions.
 
 After installing the extension, restart webDeza.
 

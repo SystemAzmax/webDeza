@@ -9,11 +9,11 @@ The source code of the app is not in this repository.
 
 ## Features
 
-- Open images with "Open" or by drag and drop (files and folders): JPEG, PNG, BMP, TIFF, GIF, JPEG XR, ICO, WebP, HEIF, and AVIF (WebP, HEIF, and AVIF need Windows extensions)
+- Open images with "Open" or by drag and drop (files and folders): JPEG, PNG, BMP, TIFF, GIF, JPEG XR, ICO, WebP, AVIF, and HEIF (HEIF needs Windows extensions)
 - Show several images side by side, each in its own window (up to 50 at a time)
 - Apply filters such as blur, mosaic, and brightness and contrast to the whole image or to a rectangular selection
 - Crop, rotate, flip, and resize images, with undo and redo
-- Save as JPEG, PNG, BMP, or TIFF while checking the saved file size and how the compressed image looks. For JPEG, you can set a maximum file size
+- Save as JPEG, PNG, BMP, TIFF, WebP, or AVIF while checking the saved file size and how the compressed image looks. For JPEG, WebP, and AVIF, you can set a maximum file size
 - Save all open images at once with the same settings
 - Resize (by long edge, percentage, and more), rotate, flip, and convert the images in folders and files in one go, without opening them (batch processing)
 - Save export settings and filter values with a name (presets), and recall them by choosing the name
