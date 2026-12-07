@@ -54,7 +54,7 @@ webDeza never changes or overwrites the original image files. Exporting creates 
 | --- | --- |
 | Menu bar | **File**, **Edit**, **Selection**, **Image**, **Filter**, **Batch**, **View**, **Window**, **Help**. Gray items are features that are not available yet |
 | Toolbar (top) | Open / Export / Undo / Redo. Point to a button to see its name and shortcut key |
-| Tools (left) | **Select** (`M`) and **Hand** (`H`) |
+| Tools (left) | **Select** (`M`), **Ellipse Select** (`E`), **Lasso** (`L`), **Magic Wand** (`W`), and **Hand** (`H`) |
 | Workspace (middle) | Shows each open image in its own window |
 | Edit panel (right) | **Selection** and **Filter**. Click a heading to expand or collapse it |
 | Status bar (bottom) | On the left, the image size, selection, and messages. On the right, the zoom controls (Fit to Window / 100% / Zoom Out / slider / Zoom In / zoom box) |
@@ -82,12 +82,18 @@ webDeza never changes or overwrites the original image files. Exporting creates 
 
 ### Selection
 
-The selection is the area that filters apply to and that cropping keeps. Copy and Cut also use it. It is always a rectangle.
+The selection is the area that filters apply to and that cropping keeps. Copy and Cut also use it. Besides rectangles, you can select ellipses and any other shape with **Lasso** and **Magic Wand**. The status bar and **X**, **Y**, **Width**, and **Height** in the edit panel show the rectangle around the shape.
 
 | Item | Description |
 | --- | --- |
 | Create | Drag on the image with the **Select** tool (**Selection** > **Rectangle Select**, `M`) |
-| Move and resize | Drag inside the selection to move it, or drag the small squares (handles) on its corners and edges to resize it. Arrow keys move it by 1 pixel, and `Shift`+arrow keys by 10 pixels |
+| Ellipse | Drag with the **Ellipse Select** tool (**Selection** > **Ellipse Select**, `E`) to select the ellipse that fits in the rectangle you drag. With the ratio set to 1:1, you get a circle |
+| Lasso | With the **Lasso** tool (**Selection** > **Lasso**, `L`), drag around the area you want. When you release the mouse button, the end is joined to the start |
+| Magic Wand | Click the image with the **Magic Wand** tool (**Selection** > **Magic Wand**, `W`) to select the pixels whose color is close to the one you clicked (for example, to select just a white background). A larger **Tolerance** (0–255; 32 at first) in the edit panel selects colors that are further off. Turn off **Contiguous pixels only** to also select similar colors in other places. Both settings are kept for the next start |
+| Add / Subtract | With any of these tools, hold `Shift` while you create a selection to add it to the current one, or hold `Alt` to subtract it |
+| Invert | **Selection** > **Invert Selection** (`Ctrl+Shift+I`) selects what is not selected |
+| Feather | **Selection** > **Feather…**. Enter a **Radius** (1–250 pixels) to soften the edge of the selection. Filters applied to it blend smoothly into the rest of the image |
+| Move and resize | Drag inside the selection to move it, or drag the small squares (handles) on its corners and edges to resize it. Arrow keys move it by 1 pixel, and `Shift`+arrow keys by 10 pixels. Shapes made with Lasso, Magic Wand, Add / Subtract, Invert, or Feather can be moved, but not resized with handles or numbers |
 | Enter numbers | Enter **X**, **Y**, **Width**, and **Height** in **Selection** in the edit panel |
 | Ratio | In **Ratio**, choose **Free**, **Original**, 1:1, 4:3, 3:2, 16:9, or **Custom** (enter **W:H**). The "⇄" button swaps width and height |
 | Select all / Deselect | **Select All** (`Ctrl+A`) / **Deselect** (`Ctrl+D`). You can also click outside the selection to deselect |
@@ -96,7 +102,7 @@ The selection is the area that filters apply to and that cropping keeps. Copy an
 
 | Item | Description |
 | --- | --- |
-| Crop | **Crop** in the edit panel, or **Image** > **Crop to Selection** (`Ctrl+Shift+X`). Makes the image the size of the selection |
+| Crop | **Crop** in the edit panel, or **Image** > **Crop to Selection** (`Ctrl+Shift+X`). Makes the image the size of the selection. For a selection that is not a rectangle, the image becomes the size of the rectangle around the shape, and the area outside the shape becomes transparent |
 | Rotate and flip | **Image** > **Rotate 90° Right** (`Ctrl+R`), **Rotate 90° Left** (`Ctrl+Shift+R`), **Flip Horizontal**, **Flip Vertical** |
 | Rotate by any angle | **Image** > **Rotate…**. Enter **Angle** from -180 to 180 degrees (in steps of 0.1°; positive values rotate clockwise), or drag the slider (-45 to 45°; double-click it to return to 0°). While the dialog is open, the canvas shows a preview: the parts that will be cut off are darkened, and grid lines help you line up a tilted horizon or building (turn them off with **Show grid**). Under **Size**, choose **Expand to fit the whole image** (the corners become transparent), **Keep the original size**, or **Crop to remove empty corners** (the largest area with the original aspect ratio and no transparent corners). **New size** shows the result. Click **OK** to rotate. Transparent corners become the background color when you save in a format without transparency, such as JPEG |
 | Image size | **Image** > **Image Size…**. Enter **Width** and **Height** in pixels. When **Keep aspect ratio** is on, entering one sets the other. **New size** shows the result |
@@ -106,7 +112,7 @@ The selection is the area that filters apply to and that cropping keeps. Copy an
 | Filter presets | Under **Preset** in **Filter** in the edit panel, save values you use often with a name, and recall them by choosing the name (see [Presets](#presets)) |
 | Filter target | The selection if there is one, otherwise the whole image. The edit panel shows "Target: Selection" or "Target: Entire image" |
 | Duplicate image | **Edit** > **Duplicate Image** copies the current image into a new window named "original name - Copy". If an image with that name is already open, " (2)", " (3)", and so on are added. You can edit and save the copy separately from the original. The undo history and the selection are not copied. While a filter preview is shown, the image without the preview is copied. Until you save the copy, its title shows "*", and webDeza asks before closing it |
-| Copy / Cut | **Edit** > **Copy** (`Ctrl+C`) / **Cut** (`Ctrl+X`) puts the selection, or the whole image if there is no selection, on the clipboard. Transparency is kept; in apps that can't read transparency (such as Paint), transparent areas become white. Cut makes the area transparent (the image size doesn't change; when you save in a format that can't keep transparency, such as JPEG, the area is filled with the background color) |
+| Copy / Cut | **Edit** > **Copy** (`Ctrl+C`) / **Cut** (`Ctrl+X`) puts the selection (for a selection that is not a rectangle, the area outside the shape is transparent), or the whole image if there is no selection, on the clipboard. Transparency is kept; in apps that can't read transparency (such as Paint), transparent areas become white. Cut makes the area transparent (the image size doesn't change; when you save in a format that can't keep transparency, such as JPEG, the area is filled with the background color) |
 | Paste | **Edit** > **Paste** (`Ctrl+V`) places the image on the clipboard as a floating image over the current image (at the top-left of the selection, or in the middle of the visible area if there is no selection). Drag it or press the arrow keys (`Shift`+arrow keys move 10 pixels) to move it. It can go outside the image. Press `Enter` to put it into the image (parts outside the image are cut off); the pasted area becomes the selection. Press `Esc` or `Ctrl+Z` to cancel. Choosing another tool, making another edit, exporting, switching to another image, or closing also puts it into the image. While an image is floating, the edit panel can't be used |
 | Paste as new image | **Edit** > **Paste as New Image** (`Ctrl+Shift+V`) opens the image on the clipboard in a new window named "Untitled 1", "Untitled 2", and so on. You can paste images copied in a browser, Paint, or the Snipping Tool, and one image file copied in File Explorer. When no image is open, **Paste** also opens a new image |
 | Paste with transparency | **Edit** > **Paste with Transparency…** makes the colors close to a chosen color transparent before pasting (useful for a logo on a white background). **Color to make transparent** starts as the color at the top-left of the image. Choose it with the swatches, the palette, or `#RRGGBB`, or click the preview to pick the color at that point. A larger **Tolerance** (0–255) also makes nearby colors transparent. Check the result in the preview and click **OK**; the image floats like **Paste** |
@@ -183,8 +189,8 @@ With **File** > **Settings**, you can reset settings to their defaults, or expor
 
 | Item | Description |
 | --- | --- |
-| **Reset to Defaults…** | Select the settings to reset (**Window position and size**, **Output folder and Open folder**, **Export settings**, **Selection aspect ratio**, **Export presets**, **Filter presets**, **Batch processing settings**, **New image settings**) and click **Reset**. Only the selected settings return to the state of the first start. Resetting presets deletes all of them. Resetting the batch processing settings turns off resizing and rotating. Resetting the new image settings sets 1920 × 1080 and a white background |
-| **Export Settings…** | Writes the output folder and the Open folder, the export settings, the selection aspect ratio, both kinds of presets, the batch processing settings, and the new image settings to a file (.json). The window position and size, the display language, and the theme are not written |
+| **Reset to Defaults…** | Select the settings to reset (**Window position and size**, **Output folder and Open folder**, **Export settings**, **Selection aspect ratio and Magic Wand**, **Export presets**, **Filter presets**, **Batch processing settings**, **New image settings**) and click **Reset**. Only the selected settings return to the state of the first start. Resetting presets deletes all of them. Resetting the batch processing settings turns off resizing and rotating. Resetting the new image settings sets 1920 × 1080 and a white background |
+| **Export Settings…** | Writes the output folder and the Open folder, the export settings, the selection aspect ratio and the Magic Wand settings, both kinds of presets, the batch processing settings, and the new image settings to a file (.json). The window position and size, the display language, and the theme are not written |
 | **Import Settings…** | Choose an exported file, select the settings to import, and click **Import**. Settings you do not select stay as they are. Presets are added to the current ones, and presets with the same name are overwritten |
 
 The display language and the theme do not change when you reset or import settings.
