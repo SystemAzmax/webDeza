@@ -82,7 +82,7 @@ webDeza never changes or overwrites the original image files. Exporting creates 
 
 ### Selection
 
-The selection is the area that filters apply to and that cropping keeps. It is always a rectangle.
+The selection is the area that filters apply to and that cropping keeps. Copy and Cut also use it. It is always a rectangle.
 
 | Item | Description |
 | --- | --- |
@@ -106,6 +106,10 @@ The selection is the area that filters apply to and that cropping keeps. It is a
 | Filter presets | Under **Preset** in **Filter** in the edit panel, save values you use often with a name, and recall them by choosing the name (see [Presets](#presets)) |
 | Filter target | The selection if there is one, otherwise the whole image. The edit panel shows "Target: Selection" or "Target: Entire image" |
 | Duplicate image | **Edit** > **Duplicate Image** copies the current image into a new window named "original name - Copy". If an image with that name is already open, " (2)", " (3)", and so on are added. You can edit and save the copy separately from the original. The undo history and the selection are not copied. While a filter preview is shown, the image without the preview is copied. Until you save the copy, its title shows "*", and webDeza asks before closing it |
+| Copy / Cut | **Edit** > **Copy** (`Ctrl+C`) / **Cut** (`Ctrl+X`) puts the selection, or the whole image if there is no selection, on the clipboard. Transparency is kept; in apps that can't read transparency (such as Paint), transparent areas become white. Cut makes the area transparent (the image size doesn't change; when you save in a format that can't keep transparency, such as JPEG, the area is filled with the background color) |
+| Paste | **Edit** > **Paste** (`Ctrl+V`) places the image on the clipboard as a floating image over the current image (at the top-left of the selection, or in the middle of the visible area if there is no selection). Drag it or press the arrow keys (`Shift`+arrow keys move 10 pixels) to move it. It can go outside the image. Press `Enter` to put it into the image (parts outside the image are cut off); the pasted area becomes the selection. Press `Esc` or `Ctrl+Z` to cancel. Choosing another tool, making another edit, exporting, switching to another image, or closing also puts it into the image. While an image is floating, the edit panel can't be used |
+| Paste as new image | **Edit** > **Paste as New Image** (`Ctrl+Shift+V`) opens the image on the clipboard in a new window named "Untitled 1", "Untitled 2", and so on. You can paste images copied in a browser, Paint, or the Snipping Tool, and one image file copied in File Explorer. When no image is open, **Paste** also opens a new image |
+| Paste with transparency | **Edit** > **Paste with Transparency…** makes the colors close to a chosen color transparent before pasting (useful for a logo on a white background). **Color to make transparent** starts as the color at the top-left of the image. Choose it with the swatches, the palette, or `#RRGGBB`, or click the preview to pick the color at that point. A larger **Tolerance** (0–255) also makes nearby colors transparent. Check the result in the preview and click **OK**; the image floats like **Paste** |
 | Undo / Redo | `Ctrl+Z` / `Ctrl+Y`, **Edit** > **Undo** / **Redo** (the menu shows the name of the edit, such as "Undo: Crop"), or Undo / Redo on the toolbar. You can undo up to 50 steps for each image |
 
 ### Export Dialog
@@ -122,7 +126,7 @@ Open it with Export on the toolbar or **File** > **Export…** (`Ctrl+E`). It ex
 | **Background** | The color used to fill transparent areas in formats that can't keep transparency (JPEG and BMP). The default is white |
 | **File size** | The size of the file when it is exported, and its ratio to the original file. It matches the size of the exported file exactly |
 | **Output folder** | The folder to export to. Choose it with **Change…**, and open it in File Explorer with **Open** |
-| **File name** | "original file name_date_time.extension". For an image made with **Duplicate Image** or **New Image…**, the name in its window title (such as "photo - Copy" or "Untitled 1") is used instead of the original file name. If a file with the same name exists, `_2`, `_3`, and so on are added |
+| **File name** | "original file name_date_time.extension". For an image made with **Duplicate Image** or **New Image…**, or pasted as a new image, the name in its window title (such as "photo - Copy" or "Untitled 1") is used instead of the original file name. If a file with the same name exists, `_2`, `_3`, and so on are added |
 
 - Information such as the date taken and location (metadata) is not written to exported files.
 - With **Lossless** on, WebP keeps the image quality exactly (the file gets larger). The quality is not used then, and a size limit doesn't change the file size.
@@ -240,12 +244,18 @@ Click **Change…** under **Output folder** in the **Batch Processing** dialog, 
 ### I Can't Find the Exported File
 
 It is in the **Output folder** of the export dialog. Click **Open** to open the folder in File Explorer.
-The file name is "original file name_date_time.extension" (for an image made with **Duplicate Image** or **New Image…**, "name in the window title_date_time.extension").
+The file name is "original file name_date_time.extension" (for an image made with **Duplicate Image** or **New Image…**, or pasted as a new image, "name in the window title_date_time.extension").
 
 ### `Ctrl+Z` Doesn't Undo My Edit
 
 When the cursor is in a number box, `Ctrl+Z` undoes the text in the box.
 Click the image and then press `Ctrl+Z`, or click Undo on the toolbar.
+
+### `Ctrl+V` Doesn't Paste an Image
+
+When the cursor is in a box such as a number box, `Ctrl+C`, `Ctrl+X`, and `Ctrl+V` copy and paste the text in the box. Click the image first and then press the keys, or use the **Edit** menu.
+When there is no image on the clipboard, **Paste** and the other paste items in the **Edit** menu can't be chosen.
+If "Could not use the clipboard." appears, another app is using the clipboard. Wait a moment and try again.
 
 ### The File Is Larger Than the Size Limit
 
