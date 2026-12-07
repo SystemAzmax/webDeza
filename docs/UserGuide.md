@@ -69,6 +69,7 @@ webDeza never changes or overwrites the original image files. Exporting creates 
 | Switching images | Click an image window, press `Ctrl+Tab` / `Ctrl+Shift+Tab`, or use the list in the **Window** menu |
 | Arranging | **Window** > **Cascade** or **Tile**. Double-click the title of an image window to maximize or restore it |
 | Closing | **File** > **Close** (`Ctrl+W`), **Close All**, or the "×" (Close) button of an image window |
+| New image | **File** > **New Image…** (`Ctrl+N`) creates a blank image. In **Template**, choose 1920 × 1080 (Full HD), 1280 × 720 (HD), 1200 × 630 (OGP), 1080 × 1080 (Square), 1080 × 1350 (Portrait 4:5), 1080 × 1920 (Portrait 9:16), 1024 × 768, or 800 × 600, or enter the width and height (1 to 30000 pixels). A size that matches no template is shown as **Custom**. **Swap Width and Height** swaps the two values. In **Background**, choose **White**, **Transparent**, or **Color** (pick a swatch or the palette, or enter `#RRGGBB`). Click **OK** to open the image in a new window named "Untitled 1", "Untitled 2", and so on. Until you save it, its title shows "*", and webDeza asks before closing it. The values from the last **OK** are used the next time. A transparent background is filled with the export background color when you save in a format that cannot keep transparency, such as JPEG |
 
 ### View
 
@@ -121,7 +122,7 @@ Open it with Export on the toolbar or **File** > **Export…** (`Ctrl+E`). It ex
 | **Background** | The color used to fill transparent areas in formats that can't keep transparency (JPEG and BMP). The default is white |
 | **File size** | The size of the file when it is exported, and its ratio to the original file. It matches the size of the exported file exactly |
 | **Output folder** | The folder to export to. Choose it with **Change…**, and open it in File Explorer with **Open** |
-| **File name** | "original file name_date_time.extension". For an image made with **Duplicate Image**, the name in its window title (such as "photo - Copy") is used instead of the original file name. If a file with the same name exists, `_2`, `_3`, and so on are added |
+| **File name** | "original file name_date_time.extension". For an image made with **Duplicate Image** or **New Image…**, the name in its window title (such as "photo - Copy" or "Untitled 1") is used instead of the original file name. If a file with the same name exists, `_2`, `_3`, and so on are added |
 
 - Information such as the date taken and location (metadata) is not written to exported files.
 - With **Lossless** on, WebP keeps the image quality exactly (the file gets larger). The quality is not used then, and a size limit doesn't change the file size.
@@ -178,8 +179,8 @@ With **File** > **Settings**, you can reset settings to their defaults, or expor
 
 | Item | Description |
 | --- | --- |
-| **Reset to Defaults…** | Select the settings to reset (**Window position and size**, **Output folder and Open folder**, **Export settings**, **Selection aspect ratio**, **Export presets**, **Filter presets**, **Batch processing settings**) and click **Reset**. Only the selected settings return to the state of the first start. Resetting presets deletes all of them. Resetting the batch processing settings turns off resizing and rotating |
-| **Export Settings…** | Writes the output folder and the Open folder, the export settings, the selection aspect ratio, both kinds of presets, and the batch processing settings to a file (.json). The window position and size, the display language, and the theme are not written |
+| **Reset to Defaults…** | Select the settings to reset (**Window position and size**, **Output folder and Open folder**, **Export settings**, **Selection aspect ratio**, **Export presets**, **Filter presets**, **Batch processing settings**, **New image settings**) and click **Reset**. Only the selected settings return to the state of the first start. Resetting presets deletes all of them. Resetting the batch processing settings turns off resizing and rotating. Resetting the new image settings sets 1920 × 1080 and a white background |
+| **Export Settings…** | Writes the output folder and the Open folder, the export settings, the selection aspect ratio, both kinds of presets, the batch processing settings, and the new image settings to a file (.json). The window position and size, the display language, and the theme are not written |
 | **Import Settings…** | Choose an exported file, select the settings to import, and click **Import**. Settings you do not select stay as they are. Presets are added to the current ones, and presets with the same name are overwritten |
 
 The display language and the theme do not change when you reset or import settings.
@@ -239,7 +240,7 @@ Click **Change…** under **Output folder** in the **Batch Processing** dialog, 
 ### I Can't Find the Exported File
 
 It is in the **Output folder** of the export dialog. Click **Open** to open the folder in File Explorer.
-The file name is "original file name_date_time.extension" (for an image made with **Duplicate Image**, "name in the window title_date_time.extension").
+The file name is "original file name_date_time.extension" (for an image made with **Duplicate Image** or **New Image…**, "name in the window title_date_time.extension").
 
 ### `Ctrl+Z` Doesn't Undo My Edit
 

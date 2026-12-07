@@ -15,6 +15,7 @@ The source code of the app is not in this repository.
 - Crop, rotate (by 90° or by any angle, to straighten tilted photos), flip, and resize images, and change the canvas size (add a transparent or colored border, or trim the edges), with undo and redo
 - Save as JPEG, PNG, BMP, TIFF, WebP, or AVIF while checking the saved file size and how the compressed image looks. For JPEG, WebP, and AVIF, you can set a maximum file size
 - Duplicate an open image, and edit and save the copy separately from the original
+- Create a blank image from a template (Full HD, OGP, square, and more) or any width and height, with a white, transparent, or colored background
 - Save all open images at once with the same settings
 - Resize (by long edge, percentage, and more), rotate, flip, and convert the images in folders and files in one go, without opening them (batch processing)
 - Save export settings and filter values with a name (presets), and recall them by choosing the name
