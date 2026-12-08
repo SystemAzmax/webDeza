@@ -22,19 +22,27 @@ The source code of the app is not in this repository.
 - Resize (by long edge, percentage, and more), rotate, flip, and convert the images in folders and files in one go, without opening them (batch processing)
 - Save export settings and filter values with a name (presets), and recall them by choosing the name
 - Reset selected settings to their defaults. Export settings to a file, and import them on another PC
+- Use the same image editing from AI apps such as Claude Code, Claude Desktop, and Visual Studio Code (webDeza MCP Server, installed with the app)
 
 webDeza only reads the original image files and never changes or overwrites them. It doesn't communicate over the network.
 
 The app's screens are in English and Japanese. The first time, webDeza uses Japanese if the Windows display language is Japanese, and English otherwise. You can change it with **View** > **Language**. The screens are dark at first, and you can switch to light or to the Windows setting with **View** > **Theme**.
 
+## Get the App
+
+webDeza is available from the Microsoft Store. You can try all the features free for 15 days.
+
 ## Requirements
 
-- Windows 10 / 11 (64-bit)
-- .NET 10 Desktop Runtime
+- Windows 10 (version 1809 or later) / 11 (64-bit)
 
 ## User Guide
 
-For details on each screen and troubleshooting, see the [User Guide](docs/UserGuide.md).
+For details on each screen, the trial and purchase, using webDeza from AI apps, and troubleshooting, see the [User Guide](docs/UserGuide.md).
+
+## Privacy Policy
+
+See the [Privacy Policy](docs/PrivacyPolicy.md).
 
 ## Contact
 

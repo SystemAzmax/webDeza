@@ -7,26 +7,30 @@ Apply filters such as blur and mosaic to a whole image or to a selected area, cr
 and export it while checking the file size and how the exported image will look.
 
 The app's screens are in English and Japanese (see [Display Language](#display-language)).
+You can also use webDeza's image editing from AI apps such as Claude Code (see [4. Using webDeza from AI Apps (MCP Server)](#4-using-webdeza-from-ai-apps-mcp-server)).
 
 - [1. Getting Started](#1-getting-started)
 - [2. Screens and Features](#2-screens-and-features)
-- [3. Troubleshooting](#3-troubleshooting)
-- [4. Uninstalling](#4-uninstalling)
+- [3. Trial and Purchase](#3-trial-and-purchase)
+- [4. Using webDeza from AI Apps (MCP Server)](#4-using-webdeza-from-ai-apps-mcp-server)
+- [5. Troubleshooting](#5-troubleshooting)
+- [6. Uninstalling](#6-uninstalling)
 - [Contact](#contact)
 
 ## 1. Getting Started
 
 ### Requirements
 
-- Windows 10 or Windows 11 (64-bit)
-- .NET 10 Desktop Runtime (if it is not installed, Windows tells you where to get it when you start the app. Install the Windows x64 version of ".NET Desktop Runtime" from the [.NET download page](https://dotnet.microsoft.com/download/dotnet/10.0))
+- Windows 10 (version 1809 or later) or Windows 11 (64-bit)
+
+### Get the App
+
+Get webDeza from the Microsoft Store. Search for "webDeza" in the Microsoft Store app, and on the app's page, choose the free trial or buy the app to install it.
+You can try all the features free for the first 15 days (see [3. Trial and Purchase](#3-trial-and-purchase)).
 
 ### Start the App
 
-webDeza runs without installation.
-
-1. Put the folder that contains `webDeza.exe` anywhere you like.
-2. Double-click `webDeza.exe`.
+Choose **webDeza** on the Start menu.
 
 When the app starts, the middle of the window shows "Drag and drop images or folders here, or click Open".
 
@@ -64,7 +68,7 @@ webDeza never changes or overwrites the original image files. Exporting creates 
 | Item | Description |
 | --- | --- |
 | How to open | **File** > **Open…** (`Ctrl+O`), **Open** on the toolbar, or drag and drop. Opening a folder opens the images directly in it (not in its subfolders) |
-| Formats | JPEG, PNG, BMP, TIFF, GIF, JPEG XR, ICO, WebP, and AVIF. HEIF (.heic) opens only if the Windows extensions are installed (see [Troubleshooting](#some-images-dont-open-this-file-format-is-not-supported-appears)) |
+| Formats | JPEG, PNG, BMP, TIFF, GIF, JPEG XR, ICO, WebP, and AVIF. HEIF (.heic) opens only if the Windows extensions are installed (see [5. Troubleshooting](#some-images-dont-open-this-file-format-is-not-supported-appears)) |
 | Number of images | Up to 50 at a time |
 | Switching images | Click an image window, press `Ctrl+Tab` / `Ctrl+Shift+Tab`, or use the list in the **Window** menu |
 | Arranging | **Window** > **Cascade** or **Tile**. Double-click the title of an image window to maximize or restore it |
@@ -222,13 +226,125 @@ Open these from the **Help** menu.
 | **About this app** | Shows the app version and other information |
 | **License information** | Shows the licenses of the software this app uses |
 | **User guide** | Opens this page (the user guide) in your web browser |
+| **Purchase…** | Appears only during the trial and after the trial ends. Opens the Microsoft Store purchase screen (see [3. Trial and Purchase](#3-trial-and-purchase)) |
 
-## 3. Troubleshooting
+## 3. Trial and Purchase
 
-### The App Doesn't Start (It Says .NET Is Required)
+You can try all the features of webDeza free for the first 15 days. During the trial, no features are limited, and no watermark is added to the images you export.
+To keep using webDeza, purchase it during the trial or after the trial ends.
 
-The .NET 10 Desktop Runtime is not installed.
-Install the Windows x64 version of ".NET Desktop Runtime" from the [.NET download page](https://dotnet.microsoft.com/download/dotnet/10.0), and start the app again.
+| When | What you see |
+| --- | --- |
+| During the trial | The window title shows the days left, such as "Trial (12 days left)" (for example, "webDeza - Trial (12 days left)"). **Purchase…** appears at the end of the **Help** menu. **Help** > **About this app** shows the end date, such as "Trial (until 2026-12-22, 12 days left)" |
+| 3 days or fewer left | When you start the app, "Days left in your webDeza trial: 3. …" appears (once a day). **Purchase…** opens the purchase screen, and **Later** lets you keep working |
+| The trial ends while you are using the app | "Your webDeza trial has ended. …" appears, and the window title changes to "webDeza - Trial expired". You can keep working until you close webDeza, so export the images you are editing |
+| You start the app after the trial has ended | webDeza doesn't start, and the Microsoft Store purchase screen appears |
+
+- To purchase, choose **Help** > **Purchase…**. The Microsoft Store purchase screen opens. Follow the instructions on the screen.
+- After you purchase, the trial information and **Purchase…** disappear without restarting webDeza, and **About this app** shows "Full version".
+- Your purchase is recorded in your Microsoft account. You can install and use webDeza on another PC where you sign in to the Microsoft Store with the same Microsoft account.
+- The MCP server for AI apps (see [4. Using webDeza from AI Apps (MCP Server)](#4-using-webdeza-from-ai-apps-mcp-server)) also stops working when the trial ends, and works again after you purchase.
+
+## 4. Using webDeza from AI Apps (MCP Server)
+
+webDeza comes with "webDeza MCP Server", a program that lets AI apps such as Claude Code use webDeza's image editing (open, filter, crop, rotate, resize, add text, export, and more).
+MCP (Model Context Protocol) is a way for AI apps to use external programs.
+
+When you ask the AI something like "Open `D:\photos\top.jpg`, blur the top-left 400×300 area, and save it to `D:\out` as a JPEG of 200 KB or less", the AI uses the MCP server's features (tools) one after another to do it.
+
+- The MCP server doesn't appear on the Start menu. Register the command `webdeza-mcp` with your AI app to use it.
+- The AI app starts the MCP server. You don't need to start webDeza. The MCP server is not connected to webDeza's windows, settings, or open images.
+
+### Register the Server
+
+Register the server with your AI app as follows. After registering, restart the AI app.
+
+**Claude Code**: Run the following in Command Prompt or PowerShell (with `--scope user`, you can use it in any folder where you use Claude Code).
+
+```
+claude mcp add --scope user webdeza -- webdeza-mcp
+```
+
+To check the registration, run `claude mcp list` (`webdeza` shows Connected).
+
+**Claude Desktop**: Open `claude_desktop_config.json` with **Settings** > **Developer** > **Edit Config**, and write the following (if you have registered other servers, add the `webdeza` entry inside `mcpServers`).
+
+```json
+{
+  "mcpServers": {
+    "webdeza": {
+      "command": "webdeza-mcp"
+    }
+  }
+}
+```
+
+**Visual Studio Code** (GitHub Copilot agent mode): Open `mcp.json` with "MCP: Open User Configuration" in the Command Palette, and write the following (if you have registered other servers, add the `webdeza` entry inside `servers`).
+
+```json
+{
+  "servers": {
+    "webdeza": {
+      "type": "stdio",
+      "command": "webdeza-mcp"
+    }
+  }
+}
+```
+
+### Tools
+
+| Tool | What it does |
+| --- | --- |
+| `list_formats` | Lists the formats that can be opened and exported, and the options for each format (such as JPEG quality) |
+| `list_filters` | Lists the filters and their values (type, range, and default) |
+| `list_fonts` | Lists the fonts that `draw_text` can use (the fonts installed on this PC) |
+| `open_image` | Opens an image file (up to 50 at a time) |
+| `list_images` | Lists the open images |
+| `view_image` | Lets the AI look at the current image (or an area of it) |
+| `close_image` | Closes an image |
+| `duplicate_image` | Duplicates an image |
+| `create_image` | Creates a blank image of a given width and height (white, transparent, or colored background) |
+| `apply_filter` | Applies a filter to the whole image or to an area |
+| `crop` | Crops to an area |
+| `transform` | Rotates 90° right or left, or flips horizontally or vertically |
+| `rotate` | Rotates by any angle |
+| `resize` | Changes the image size |
+| `canvas_size` | Changes the canvas size (adds a border or trims the edges) |
+| `draw_text` | Adds text (font, size, color, outline, shadow, rotation, vertical layout, and more) |
+| `undo`, `redo` | Undoes or redoes an edit (up to 50 steps for each image) |
+| `estimate_size` | Finds the file size of the exported image without exporting it |
+| `save_image` | Exports to a new file (JPEG, PNG, BMP, TIFF, WebP, or AVIF, with an optional maximum file size) |
+
+- Specify files and folders with full paths that start with a drive, such as `D:\photos\top.jpg`.
+- Edits are made only inside the MCP server, and nothing is written to a file until `save_image`. When you close the AI app, the open images and edits are discarded.
+- As in webDeza, the original image files are never changed or overwritten, and existing files are never overwritten.
+- Tell the AI the format and quality each time you export (webDeza's export settings and presets are not used).
+- When the trial has ended, every tool returns an error, and the AI receives "Your webDeza trial has ended. Purchase webDeza to keep using it: start webDeza and purchase it from the purchase screen that appears, or from Help > Purchase…." (in the Windows display language).
+
+## 5. Troubleshooting
+
+### webDeza Still Shows the Trial After I Purchased It
+
+It can take a little time for the purchase to reach webDeza. Restart webDeza.
+If nothing changes, check in the Microsoft Store app that you are signed in with the Microsoft account you used for the purchase (select the account icon at the top right).
+
+### "Could not complete the purchase." Appears
+
+Check that you are connected to the internet, and choose **Help** > **Purchase…** again.
+Also check that you are signed in to your Microsoft account in the Microsoft Store app.
+
+### webDeza Doesn't Start After the Trial Ends
+
+When you start webDeza after the trial ends, the Microsoft Store purchase screen appears. Purchase webDeza to keep using it.
+The images you exported during the trial stay in the output folder.
+
+### My AI App Can't Use webDeza (MCP Server)
+
+- Check that you restarted the AI app after registering the server.
+- In Windows **Settings** > **Apps** > **Advanced app settings** > **App execution aliases**, check that `webdeza-mcp.exe` for webDeza is turned on.
+- If it still doesn't start, register the full path instead of `webdeza-mcp`, such as `C:\Users\<user name>\AppData\Local\Microsoft\WindowsApps\webdeza-mcp.exe` (`<user name>` is the name of your Windows user folder).
+- If the error "Your webDeza trial has ended. …" appears, purchase webDeza (see [3. Trial and Purchase](#3-trial-and-purchase)).
 
 ### Some Images Don't Open ("This file format is not supported." Appears)
 
@@ -288,18 +404,23 @@ Choose **View** > **Language** (in Japanese, **表示** > **言語 (Language)**)
 
 ### I Want to See the Details of an Error
 
-Errors are written to the log file `%APPDATA%\webDeza\logs\app.log`.
-Type `%APPDATA%\webDeza\logs` in the address bar of File Explorer to open the folder.
-When you report a problem, please include the contents of this file.
+Errors are written to the log file `app.log`. To open it:
 
-## 4. Uninstalling
+1. Type `%LOCALAPPDATA%\Packages` in the address bar of File Explorer.
+2. Open the folder whose name contains `webDeza`.
+3. Open `LocalCache\Roaming\webDeza\logs`.
 
-webDeza is not installed, so delete the following.
+The settings file `settings.json` is one level up, in `LocalCache\Roaming\webDeza`.
+When you report a problem, please include the contents of `app.log`.
 
-- The folder that contains `webDeza.exe`
-- The settings and log folder `%APPDATA%\webDeza` (type it in the address bar of File Explorer to open it)
+## 6. Uninstalling
 
-Images you exported stay in the output folder. Files you exported settings to stay where you saved them. webDeza doesn't save information anywhere else.
+Right-click **webDeza** on the Start menu, and choose **Uninstall** (you can also use Windows **Settings** > **Apps** > **Installed apps**).
+The MCP server for AI apps is uninstalled with it.
+
+- Your settings and logs are deleted when you uninstall.
+- Images you exported stay in the output folder. Files you exported settings to stay where you saved them. webDeza doesn't save information anywhere else.
+- If you registered the MCP server with an AI app, also remove the registration (for Claude Code, `claude mcp remove --scope user webdeza`; for Claude Desktop and Visual Studio Code, delete the `webdeza` entry you added).
 
 ## Contact
 
