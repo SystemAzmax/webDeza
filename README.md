@@ -16,6 +16,7 @@ The source code of the app is not in this repository.
 - Save as JPEG, PNG, BMP, TIFF, WebP, or AVIF while checking the saved file size and how the compressed image looks. For JPEG, WebP, and AVIF, you can set a maximum file size
 - Duplicate an open image, and edit and save the copy separately from the original
 - Create a blank image from a template (Full HD, OGP, square, and more) or any width and height, with a white, transparent, or colored background
+- Add text to images. Choose the font, size, color, bold, italic, alignment, line spacing, and opacity, add an outline, a shadow, rotation, or vertical layout, and move the text before drawing it in
 - Copy, cut, and paste images through the clipboard. A pasted image floats over the image so you can move it before putting it in, or opens as a new image. Paste with transparency makes a chosen color (such as a white background) transparent
 - Save all open images at once with the same settings
 - Resize (by long edge, percentage, and more), rotate, flip, and convert the images in folders and files in one go, without opening them (batch processing)
