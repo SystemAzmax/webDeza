@@ -25,7 +25,7 @@ You can also use webDeza's image editing from AI apps such as Claude Code (see [
 
 ### Get the App
 
-Get webDeza from the Microsoft Store. Search for "webDeza" in the Microsoft Store app, and on the app's page, choose the free trial or buy the app to install it.
+Get webDeza from the Microsoft Store. Open the [webDeza page in the Microsoft Store](https://apps.microsoft.com/detail/9N6M5VBG32QL) (or search for "webDeza" in the Microsoft Store app), and choose the free trial or buy the app to install it.
 You can try all the features free for the first 15 days (see [3. Trial and Purchase](#3-trial-and-purchase)).
 
 ### Start the App

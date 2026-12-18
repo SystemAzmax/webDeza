@@ -30,7 +30,7 @@ The app's screens are in English and Japanese. The first time, webDeza uses Japa
 
 ## Get the App
 
-webDeza is available from the Microsoft Store. You can try all the features free for 15 days.
+webDeza is available from the [Microsoft Store](https://apps.microsoft.com/detail/9N6M5VBG32QL). You can try all the features free for 15 days.
 
 ## Requirements
 

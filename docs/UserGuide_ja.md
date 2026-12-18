@@ -25,7 +25,7 @@ Claude Code などの AI から、webDeza の画像処理を使うこともで�
 
 ### 入手する
 
-webDeza は Microsoft Store から入手します。Microsoft Store のアプリで「webDeza」を検索し、ストアのページから、無料の試用か購入を選んでインストールします。
+webDeza は Microsoft Store から入手します。[Microsoft Store の webDeza のページ](https://apps.microsoft.com/detail/9N6M5VBG32QL)を開き（Microsoft Store のアプリで「webDeza」を検索してもかまいません）、無料の試用か購入を選んでインストールします。
 はじめの 15 日間は、すべての機能を無料で試せます（[3. 試用と購入](#3-試用と購入)）。
 
 ### 起動する

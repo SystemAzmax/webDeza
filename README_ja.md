@@ -30,7 +30,7 @@ Web に載せる画像を編集する Windows 用のアプリ、webDeza の使�
 
 ## 入手
 
-webDeza は Microsoft Store から入手できます。15 日間、すべての機能を無料で試せます。
+webDeza は [Microsoft Store](https://apps.microsoft.com/detail/9N6M5VBG32QL) から入手できます。15 日間、すべての機能を無料で試せます。
 
 ## 動作環境
 
