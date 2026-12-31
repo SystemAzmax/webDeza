@@ -23,7 +23,7 @@ SystemAzmax（以下「開発者」）は、Windows 用アプリ「webDeza」（
 これらが開発者に送信されることはありません。
 
 - 設定（ウィンドウの位置と大きさ、保存先のフォルダーと最後に開いたフォルダー、保存の設定、選択範囲の比率、プリセット、一括処理・新規画像・文字の設定、表示の言語、テーマなど）
-- エラーの記録（ログ）。エラーの内容のほか、ファイルの場所（Windows のユーザー名を含むことがあります）が記録されることがあります
+- 動作の記録（ログ）。エラーの内容のほか、表示の言語、テーマ、試用や購入の状態と結果、設定やプリセットの操作（プリセットの名前など）、新しく作った画像や貼り付けた画像の名前と大きさ、ファイルの場所（Windows のユーザー名を含むことがあります）が記録されることがあります。画像の中身は記録しません
 
 Microsoft Store からインストールした場合、これらの情報は、本アプリをアンインストールすると削除されます。
 
@@ -98,7 +98,7 @@ The app stores the following information on your PC so that it can work.
 This information is never sent to the developer.
 
 - Settings, such as the window position and size, the output folder and the last opened folder, export settings, selection aspect ratios, presets, batch processing, new image, and text settings, the display language, and the theme
-- Error logs. In addition to the error details, a log may include file locations, which may contain your Windows user name
+- Activity logs. In addition to error details, a log may include the display language, the theme, the status and results of the trial and purchase, changes to settings and presets (such as preset names), the names and sizes of images you create or paste, and file locations, which may contain your Windows user name. A log never records the contents of images
 
 If you installed the app from the Microsoft Store, this information is deleted when you uninstall the app.
 
