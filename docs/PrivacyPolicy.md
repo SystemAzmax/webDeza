@@ -4,7 +4,8 @@
 
 ## 日本語
 
-制定日: 2026 年 12 月 8 日
+制定日: 2026 年 12 月 8 日  
+改定日: 2026 年 12 月 31 日
 
 SystemAzmax（以下「開発者」）は、Windows 用アプリ「webDeza」（英語名: webDeza。以下「本アプリ」）における
 利用者の情報の取り扱いについて、次のとおり定めます。本アプリには、本アプリと一緒にインストールされる
@@ -47,6 +48,19 @@ webDeza MCP サーバーは、利用者が登録した AI のアプリ（Claude 
 本アプリは、試用期間と購入の状態を確かめるために、Windows の Microsoft Store の機能を使います。
 この確認は Microsoft Store が行い、本アプリが開発者のサーバーと通信することはありません。
 
+### メニューから開くページ
+
+メニュー［ヘルプ］の次の項目を選ぶと、Web ブラウザーや Microsoft Store アプリでページを開きます。
+項目を選ばないかぎり、本アプリがこれらのページを開くことはありません。
+
+- 「使い方」「リリースノート」: GitHub のページ
+- 「ほかのアプリ」: 開発者の Web サイト（systemazmax.com）。表示の言語が日本語以外のときは、Microsoft Store の Web ページ
+- 「アプリを評価する」: Microsoft Store の評価とレビューの画面
+
+本アプリが、画像や設定などの利用者の情報をこれらのページに渡すことはありません。
+開いたページでの情報の取り扱いは、それぞれのサイトやサービスの方針に従います。
+開発者の Web サイトでは、Google アナリティクスなどのアクセス解析を使っています。
+
 ### Microsoft の製品が扱う情報
 
 Windows や Microsoft Store など、Microsoft の製品やサービスが扱う情報は、
@@ -65,7 +79,8 @@ Windows や Microsoft Store など、Microsoft の製品やサービスが扱う
 
 ## English
 
-Effective date: December 8, 2026
+Effective date: December 8, 2026  
+Last updated: December 31, 2026
 
 This privacy policy describes how SystemAzmax (the "developer") handles user information
 in webDeza (the "app"), an app for Windows. The app includes "webDeza MCP Server",
@@ -107,6 +122,19 @@ and how it is handled, is governed by the privacy policies of the AI app and ser
 
 The app uses the Microsoft Store features of Windows to check the trial period and the purchase.
 The Microsoft Store performs this check, and the app does not communicate with any server of the developer.
+
+### Pages Opened from the App
+
+The following items on the "Help" menu open a page in your web browser or the Microsoft Store app.
+The app never opens these pages unless you choose an item.
+
+- "User guide" and "Release notes": pages on GitHub
+- "More apps": a Microsoft Store web page, or the developer's website (systemazmax.com) if the display language is Japanese
+- "Rate this app": the ratings and reviews page in the Microsoft Store
+
+The app does not pass user information, such as your images or settings, to these pages.
+Information on the pages you open is handled in accordance with the policies of each site or service.
+The developer's website uses analytics services such as Google Analytics.
 
 ### Information Handled by Microsoft Products
 

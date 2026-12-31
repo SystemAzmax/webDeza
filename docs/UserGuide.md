@@ -226,7 +226,12 @@ Open these from the **Help** menu.
 | **About this app** | Shows the app version and other information |
 | **License information** | Shows the licenses of the software this app uses |
 | **User guide** | Opens this page (the user guide) in your web browser |
+| **Release notes** | Shows what changed in each version in your web browser |
+| **More apps** | Shows other apps by this app's developer in your web browser |
+| **Rate this app** | Opens the ratings and reviews page in the Microsoft Store |
 | **Purchase…** | Appears only during the trial and after the trial ends. Opens the Microsoft Store purchase screen (see [3. Trial and Purchase](#3-trial-and-purchase)) |
+
+**Release notes**, **More apps**, and **Rate this app** are available in versions of webDeza later than 1.1.0.
 
 ## 3. Trial and Purchase
 
